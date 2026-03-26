@@ -26,5 +26,7 @@ void blit(SDL_Texture *texture, int x, int y) {
   dest.x = x;
   dest.y = y;
   SDL_QueryTexture(texture, nullptr, nullptr, &dest.w, &dest.h);
+  dest.w *= 2;
+  dest.h *= 2;
   SDL_RenderCopy(app.renderer, texture, nullptr, &dest);
 }

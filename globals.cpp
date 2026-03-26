@@ -3,3 +3,4 @@
 #include "common.h"
 
 App app;
+Entity player;

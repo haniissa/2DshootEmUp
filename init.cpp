@@ -16,7 +16,7 @@ void initSDL() {
   }
 
   IMG_Init(IMG_INIT_PNG | IMG_INIT_JPG);
-  app.window = SDL_CreateWindow("Shooter 01", SDL_WINDOWPOS_UNDEFINED,
+  app.window = SDL_CreateWindow("Shooter 02", SDL_WINDOWPOS_UNDEFINED,
                                 SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH,
                                 SCREEN_HEIGHT, windowFlags);
   if (!app.window) {
@@ -36,5 +36,6 @@ void initSDL() {
 void cleanup() {
   SDL_DestroyRenderer(app.renderer);
   SDL_DestroyWindow(app.window);
+  IMG_Quit();
   SDL_Quit();
 }
