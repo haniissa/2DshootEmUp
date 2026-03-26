@@ -1,6 +1,7 @@
 #include "init.h"
 #include "common.h"
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
 #include <SDL2/SDL_render.h>
 #include <SDL2/SDL_video.h>
 
@@ -14,6 +15,7 @@ void initSDL() {
     exit(1);
   }
 
+  IMG_Init(IMG_INIT_PNG | IMG_INIT_JPG);
   app.window = SDL_CreateWindow("Shooter 01", SDL_WINDOWPOS_UNDEFINED,
                                 SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH,
                                 SCREEN_HEIGHT, windowFlags);
