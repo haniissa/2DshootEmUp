@@ -11,7 +11,9 @@
 #include <fmt/base.h>
 #include <fmt/color.h>
 #include <fmt/printf.h>
-
+#include <SDL2/SDL_image.h>
+#include <SDL2/SDL_log.h>
+#include <SDL2/SDL_render.h>
 // Global app instance - defined once in main.cpp shared across all files
 extern App app;
 extern Entity player;

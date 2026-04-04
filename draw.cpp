@@ -1,7 +1,5 @@
 #include "common.h"
-#include <SDL2/SDL_image.h>
-#include <SDL2/SDL_log.h>
-#include <SDL2/SDL_render.h>
+
 
 void prepareScene() {
   SDL_SetRenderDrawColor(app.renderer, 96, 128, 255, 255);

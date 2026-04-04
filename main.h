@@ -1,6 +1,7 @@
 #pragma once
 
-#include <SDL2/SDL_render.h>
+#include "common.h"
+
 void prepareScene();
 void presentScene();
 
