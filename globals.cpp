@@ -4,3 +4,4 @@
 
 App app;
 Entity player;
+Entity bullet;

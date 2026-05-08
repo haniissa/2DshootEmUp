@@ -7,10 +7,14 @@ struct App {
   int down;
   int left;
   int right;
+  int fire;
 };
 
 struct Entity {
   int x;
   int y;
+  int dx;
+  int dy;
+  int health;
   SDL_Texture *texture;
 };

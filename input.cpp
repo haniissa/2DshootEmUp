@@ -1,10 +1,11 @@
 #include "common.h"
+#include <SDL2/SDL_scancode.h>
 #include "input.h"
 
 
 void doInput() {
   SDL_Event e;
-  while (SDL_PollEvent(&e)) {
+  while (SDL_PollEvent(&e) != 0) {
     switch (e.type) {
     case SDL_QUIT:
       exit(0);
@@ -31,6 +32,8 @@ void doKeyDown(SDL_KeyboardEvent *e) {
       app.left = 1;
     if (e->keysym.scancode == SDL_SCANCODE_RIGHT)
       app.right = 1;
+    if(e->keysym.scancode == SDL_SCANCODE_LCTRL)
+        app.fire = 1;
   }
 }
 
@@ -44,5 +47,7 @@ void doKeyUp(SDL_KeyboardEvent* e){
           app.left = 0;
       if(e->keysym.scancode == SDL_SCANCODE_RIGHT)
           app.right = 0;
+      if(e->keysym.scancode == SDL_SCANCODE_LCTRL)
+          app.fire = 0;
   }
 }
