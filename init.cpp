@@ -1,10 +1,13 @@
 #include "init.h"
 #include "common.h"
+#include <SDL2/SDL_render.h>
 
 
 void initSDL() {
   int renderFlags, windowFlags;
-  renderFlags = SDL_RENDERER_ACCELERATED;
+  app.keyboard.resize(MAX_KEYBOARD_KEYS, 0);
+
+  renderFlags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC;
   windowFlags = 0;
 
   if (SDL_Init(SDL_INIT_VIDEO) < 0) {

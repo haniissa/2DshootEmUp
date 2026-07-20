@@ -3,5 +3,6 @@
 #include "common.h"
 
 App app;
-Entity player;
-Entity bullet;
+Entity* player;
+Entity* bullet;
+Stage stage;

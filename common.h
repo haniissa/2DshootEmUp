@@ -12,10 +12,12 @@
 #include <SDL2/SDL_main.h>
 #include <cstdio>
 #include <cstdlib>
+#include <cstdint>
 #include <fmt/base.h>
 #include <fmt/color.h>
 #include <fmt/printf.h>
 // Global app instance - defined once in main.cpp shared across all files
 extern App app;
-extern Entity player;
-extern Entity bullet;
+extern Entity* player;
+extern Entity* bullet;
+extern Stage stage;
