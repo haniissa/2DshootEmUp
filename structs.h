@@ -1,5 +1,6 @@
 #include <SDL2/SDL.h>
 #include <vector>
+#include <string>
 #include "common.h"
 
 struct Delegate{
@@ -23,14 +24,15 @@ struct App {
 struct Entity {
   int x;
   int y;
-  int dx;
-  int dy;
+  float dx;
+  float dy;
   int health;
   int reload;
   int w;
   int h;
   SDL_Texture *texture;
   Entity *next;
+  std::string name;
 };
 
 struct Stage{

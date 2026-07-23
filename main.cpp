@@ -28,10 +28,6 @@ int main(int argc, char *argv[]) {
   //2. Initialize the stage and bind delegate function
   initStage();
 
-  // player->texture = loadTexture("gfx/ships/Gray1.png");
-  // player->x = 100;
-  // player->y = SCREEN_HEIGHT * 3 / 4;
-  // bullet->texture = loadTexture("gfx/Pixel SHMUP Free/projectile_1.png");
 
 
 

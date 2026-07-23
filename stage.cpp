@@ -1,25 +1,34 @@
 #include <SDL2/SDL_scancode.h>
+#include <algorithm>
 #include <cstring>
+#include <iostream>
+
 static void initStage();
 static void initPlayer(); // this line fix the initPlayer pointer -> or .
-static void logic(void);
-static void draw(void);
+static void logic();
+static void draw();
 static void doPlayer();
 static void doBullets();
+static void doFighters();
 static void fireBullet();
 static void drawPlayer();
 static void drawBullets();
+static void drawFighter();
+static void spawnEnemies();
 
 
 #include "common.h"
 #include <SDL2/SDL_render.h>
 
 static SDL_Texture* bulletTexture;
+static SDL_Texture* enemyTexture;
+int enemySpawnTimer{};
 
 
 void initStage(void){
     app.delegate.logic = logic;
     app.delegate.draw = draw;
+
 
     // stage.fighterHead = stage.fighterHead;
     stage.fighterTail = &stage.fighterHead;
@@ -28,6 +37,7 @@ void initStage(void){
     initPlayer();
 
     bulletTexture = loadTexture("gfx/Pixel SHMUP Free/projectile_1.png");
+    enemyTexture = loadTexture("gfx/Pixel SHMUP Free/enemy_1_1.png");
 }
 
 static void initPlayer(){
@@ -42,7 +52,9 @@ static void initPlayer(){
 
 static void logic(void){
     doPlayer();
+    doFighters();
     doBullets();
+    spawnEnemies();
 }
 
 static void doPlayer(void){
@@ -68,6 +80,83 @@ static void doPlayer(void){
 
     player->x += player->dx;
     player->y += player->dy;
+
+    player->x = std::clamp(player->x ,  (player->w/ 2) , SCREEN_WIDTH - player->w);
+    player->y = std::clamp(player->y ,   (player->h / 2), SCREEN_HEIGHT - player->h);
+}
+static void doBullets(void){
+    Entity *b, *prev;
+
+   prev = &stage.bulletHead;
+   for(b = stage.bulletHead.next; b != nullptr; b = b->next){
+        b->x += b->dx * 2;
+        b->y += b->dy * 2;
+
+        if(b->x > SCREEN_WIDTH){
+            if(b == stage.bulletTail){
+                stage.bulletTail = prev;
+            }
+            prev->next = b->next;
+            // free(b); // mixing free with new bullet goes undefined
+            delete b;
+            b = prev;
+        }
+        prev = b;
+    }
+}
+static void doFighters(void){
+	Entity *e, *prev;
+	prev = &stage.fighterHead;
+	player->name = "player";
+
+
+	for(e = stage.fighterHead.next; e != nullptr; e = e->next){
+		e-> x += e->dx;
+		e-> y += e->dy;
+
+		//Keep ONLY enemy vertical position (y) inside the screen
+		if(e != player)
+			e->y = std::clamp(e->y, (e->h / 2), SCREEN_HEIGHT - (e->h/2));
+		if(e != player and e->x < -e->w){
+			if(e == stage.fighterTail){
+				stage.fighterTail = prev;
+			}
+
+			prev->next = e->next;
+			delete e;
+			e = prev;
+		}
+		prev = e;
+	}
+}
+//create an enemy between 0.5 to 1.5 seconds
+static void spawnEnemies(void){
+	if(--enemySpawnTimer <= 0){
+		//1. Only allocate memory when it's time to spawn
+		Entity *enemy = new Entity;
+
+		//2. Set the texture before querying its width and height
+		enemy->texture = enemyTexture;
+		SDL_QueryTexture(enemy->texture, nullptr, nullptr, &enemy->w, &enemy->h);
+
+		//3. Set enemy properties
+		enemy->x = SCREEN_WIDTH; // add enemy at right edge
+		//Keep the enemy fully on the screen vertically
+		enemy->y = rand() % (SCREEN_HEIGHT - enemy->h);
+		enemy->dx = -(2 + (rand() % 5)); // speed
+		// enemy->dy = (rand() % 7) - 3;
+		enemy->dy = ((rand() % 300) / 100.0F) - 1.5F;
+		enemy->health = 1;
+		enemy->next = nullptr;
+
+		//4. Append to the TATL of the fighter list (don't overwrite the head)
+		stage.fighterTail->next = enemy;
+		stage.fighterTail = enemy;
+		enemy->name = "enemy";
+
+		//5. Reset spawn timer
+		enemySpawnTimer = 10 + (rand() % 60);
+	}
 }
 
 static void fireBullet(void){
@@ -92,29 +181,10 @@ static void fireBullet(void){
     player->reload = 8;
 }
 
-static void doBullets(void){
-    Entity *b, *prev;
-
-   prev = &stage.bulletHead;
-   for(b = stage.bulletHead.next; b != nullptr; b = b->next){
-        b->x += b->dx * 2;
-        b->y += b->dy * 2;
-
-        if(b->x > SCREEN_WIDTH){
-            if(b == stage.bulletTail){
-                stage.bulletTail = prev;
-            }
-            prev->next = b->next;
-            // free(b); // mixing free with new bullet goes undefined
-            delete b;
-            b = prev;
-        }
-        prev = b;
-    }
-}
 
 static void draw(void){
-    drawPlayer();
+    // drawPlayer(); // moving drawPlayer  to drawFighter
+    drawFighter();
     drawBullets();
 }
 
@@ -131,6 +201,16 @@ static void drawBullets(void){
     }
 }
 
+static void drawFighter(void){
+	Entity* e;
+	for(e = stage.fighterHead.next; e != nullptr; e = e->next){
+		if(e == player)
+			blit(e->texture, e->x, e->y, e->w + 10, e->h + 10, 90);
+		else
+			blit(e->texture, e->x, e->y, e->w, e->h, 90);
+
+	}
+}
 
 static void capFrameRate(long *then, float *remainder){
     long wait, frametime;
